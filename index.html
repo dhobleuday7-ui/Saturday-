@@ -8,6 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
 <title>SATURDAY</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#071633;--bg2:#0d2250;--card:#11295c;--blue:#2f7bff;--sky:#6fb1ff;--org:#ff8a1f;--txt:#eef4ff;--mut:#9bb0d6}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -48,6 +53,29 @@ textarea{flex:1;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;b
 #memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
 .ib.on{background:var(--org);border-color:var(--org)}.sheet textarea{width:100%;min-height:70px;font-size:15px}.hud{position:relative;height:50px;overflow:hidden;flex:none;perspective:160px}.grid{position:absolute;left:-60%;right:-60%;bottom:0;height:160%;background:linear-gradient(var(--blue) 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,var(--blue) 1px,transparent 1px) 0 0/30px 100%;transform:rotateX(64deg);transform-origin:bottom;opacity:.4;animation:g 2s linear infinite}@keyframes g{to{background-position:0 14px,0 0}}.stat{position:relative;text-align:center;font:12px/50px ui-monospace,monospace;color:var(--sky);letter-spacing:.18em;text-shadow:0 0 8px var(--blue)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ===== प्रीमियम डिझाईन ===== */
+body{background:radial-gradient(900px 520px at 85% -8%,#1f4bb866,transparent),radial-gradient(700px 420px at -10% 105%,#ff8a1f26,transparent),#050f26;font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif}
+header{background:rgba(9,24,58,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0;position:relative;box-shadow:0 8px 30px #00000066}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--org),transparent)}
+h1{font-family:"Orbitron","Mukta",sans-serif;font-size:19px;letter-spacing:.2em;background:linear-gradient(90deg,#9cc6ff,#ff9d3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orb{background:radial-gradient(circle at 35% 30%,#fff2dd,var(--org) 42%,#1d5fe0 100%);box-shadow:0 0 22px #ff8a1f88,0 0 40px #2f7bff55,inset 0 0 10px #ffffff66;animation:spin 6s linear infinite}
+@keyframes spin{to{filter:hue-rotate(25deg)}}
+.ib{background:rgba(17,41,92,.7);border:1px solid #3a63b8;box-shadow:0 2px 10px #0006}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{background:linear-gradient(180deg,#143071cc,#0c1f4acc);border:1px solid #3a73e6;box-shadow:0 2px 12px #2f7bff33;font-weight:600;letter-spacing:.2px}
+.chips button:active{transform:scale(.96);box-shadow:0 0 16px var(--org)}
+#log{padding:10px 14px;scroll-behavior:smooth}
+.m{animation:in .35s ease both;box-shadow:0 6px 22px #00000055}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.u{background:linear-gradient(135deg,#3b86ff,#1f55d6)}
+.a{background:linear-gradient(160deg,rgba(24,52,112,.85),rgba(12,30,70,.85));border:1px solid #2c4f9a;border-left:3px solid var(--org)}
+form{background:rgba(9,24,58,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #2f4f94}
+textarea,.sheet input[type=text],.sheet input[type=password]{background:#061534;border:1px solid #35599f}
+textarea:focus,.sheet input:focus{outline:0;border-color:var(--org);box-shadow:0 0 0 3px #ff8a1f33}
+.mic{background:linear-gradient(135deg,#ffb04d,#ff7a00);box-shadow:0 0 0 4px #ff8a1f33,0 6px 18px #ff8a1f66}
+.go{background:linear-gradient(135deg,#4f95ff,#1f55d6);box-shadow:0 6px 18px #2f7bff66}
+.sheet{background:linear-gradient(180deg,#0f2756,#091a3d);border-top:3px solid var(--org)}
+.row .pri{background:linear-gradient(135deg,#ffb04d,#ff7a00)}
 </style>
 </head>
 <body>
@@ -78,11 +106,13 @@ textarea{flex:1;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;b
     <label for="s_voice">Gemini आवाजाचं नाव (Sulafat, Leda, Aoede, Kore…)</label><input type="text" id="s_voice" placeholder="Sulafat">
     <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-3.1-flash-tts-preview">
     <label for="s_style">आवाजाची शैली (रिकामं ठेवलं तर प्रीमियम मराठी मुलीचा आवाज)</label><textarea id="s_style" rows="3"></textarea>
+    <label for="s_img">फोटो जनरेशन URL (फ्री; {p}=वर्णन, {s}=seed)</label><input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&amp;height=1024&amp;nologo=true&amp;seed={s}">
     <label for="s_city">शहर (हवामानासाठी)</label><input type="text" id="s_city" placeholder="Latur">
     <label for="s_stocks">स्टॉक्स वॉचलिस्ट (स्वल्पविरामाने)</label><input type="text" id="s_stocks" placeholder="RELIANCE.NS, TCS.NS">
     <label for="s_tasks">SATURDAY ची कामांची यादी (tasks)</label><textarea id="s_tasks" rows="3"></textarea>
     <label for="s_cid">Google OAuth Client ID (Gmail, Calendar, YouTube साठी)</label><input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
     <div class="row"><button id="gc" type="button">🔗 Google कनेक्ट करा</button></div><div class="sub" id="gst"></div>
+    <div class="row"><button id="ins" type="button" style="display:none">📲 अ‍ॅप इन्स्टॉल करा</button></div>
     <label>SATURDAY ला आठवणी (लक्षात ठेव...)</label>
     <div id="memv"></div>
     <div class="row">
@@ -105,11 +135,12 @@ const SYS=()=>{
 नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. खोटी पुस्तकं, खोटे आकडे, खोटे दावे बनवू नको. बॉस चुकत असेल तर सरळ सांग.
 उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव; टेबल/कोड सोडून मोठे चिन्हं टाळ (अ‍ॅप/कोड मागितल्यास कोड दे).
 तुझी कामं: (१) रोज ८ मिनिटांचा खऱ्या, प्रसिद्ध पुस्तकाचा सारांश (सायकॉलॉजी, कम्युनिकेशन, मॅनिप्युलेशन, बिझनेस माइंडसेट, सेल्स, मार्केटिंग) + १ कृती; आजचा सुचवलेला विषय: ${TOPICS[doy%6]}. मॅनिप्युलेशन विषयात फक्त ओळखणं आणि स्वतःचा बचाव शिकव, दुसऱ्यांना फसवायला नाही. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक; बॉसचं काम १०%, उरलेलं ९०% तू ठरव; बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा मोजता येणारा टार्गेट (कॉल, ऑफर, कंटेंट, कमाई) दे आणि रात्री प्रामाणिक फीडबॅक दे. आकडे वास्तववादी ठेव, हमी देऊ नको, आणि ध्येय सध्या वास्तववादी नसेल तर ते सरळ सांग आणि पायऱ्या दाखव. (३) YouTube चॅनल, मोनेटायझेशन, कंटेंट, स्क्रिप्ट, एडिटिंग टिप्स; Instagram साठी शूटिंग क्रू सारखा आधीच प्लॅन: शॉट लिस्ट, कॅप्शन, हॅशटॅग; WhatsApp/Email/SMS मेसेज आला तर त्याचं उत्तर कॉपी-पेस्ट करता येईल असं लिहून दे. (४) अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते स्टेप बाय स्टेप सांग. (५) रोज सकाळी १ बॉस माइंडसेट शिकवण आणि प्रश्नांची खरी उत्तरं.
-बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
+बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फोटो मागितला तर generate_image टूल वापर, prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
 };
 const CHIPS=[
+["🖼️ फोटो बनव","fill:फोटो बनव: "],
 ["☀️ ब्रीफिंग","माझी सकाळची ब्रीफिंग दे: हवामान, आजच्या मीटिंग्ज, ताजे ईमेल आणि माझे स्टॉक्स, सगळं एकत्र बोलता येईल असं."],
 ["📧 ईमेल","माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर."],
 ["📅 मीटिंग्ज","आज माझ्या मीटिंग्ज कोणत्या आहेत?"],
@@ -152,7 +183,7 @@ async function send(text){
   add("user",text);hist.push({role:"user",parts:[{text}]});
   busy=true;const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
   try{
-    const contents=hist.slice(-20).slice();links=[];let out="";
+    const contents=hist.slice(-20).slice();links=[];imgs=[];let out="";
     for(let i=0;i<6;i++){
       const j=await gem(MODEL,{system_instruction:{parts:[{text:SYS()}]},contents,tools:[{functionDeclarations:FUNCS}],generationConfig:{temperature:.8}});
       const c=j.candidates&&j.candidates[0]&&j.candidates[0].content;
@@ -166,6 +197,9 @@ async function send(text){
     }
     w.remove();const dv=add("model",out);
     links.forEach(u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;padding:6px 12px;border-radius:10px;background:#25d366;color:#04230f;text-decoration:none;font-weight:700";a.textContent="💬 WhatsApp उघडा";dv.appendChild(a)});
+    imgs.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="जनरेट केलेला फोटो";im.style.cssText="display:block;max-width:100%;margin-top:10px;border-radius:14px;border:1px solid #2f7bff66";
+      im.onerror=()=>{const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही. ⚙️ मधली फोटो URL तपासा.";im.replaceWith(e)};dv.appendChild(im);
+      const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा / सेव्ह करा";dv.appendChild(dl)});
     hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));speak(out);
   }catch(e){
     w.remove();hist.pop();
@@ -200,15 +234,16 @@ if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
 
 /* ===== अपग्रेड: टूल्स, Gemini आवाज, वेक वर्ड, Google ===== */
-let S=LS("S")||{},links=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
-const F=["voice","tts","style","city","stocks","tasks","cid"];
+let S=LS("S")||{},links=[],imgs=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
+const F=["voice","tts","style","img","city","stocks","tasks","cid"];
 async function gem(model,body){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
 }
 const DEFSTYLE="Speak in fluent, authentic standard Maharashtrian Marathi with perfect native pronunciation, like an educated young Maharashtrian woman aged 18 to 24 with a deep, warm, rich, clear voice. Sound like a confident, friendly, premium professional presenter talking personally to one listener: natural human rhythm, smooth conversational flow, soft natural breathing, realistic pauses, emphasis and pitch variation, never robotic, no artificial stretching of words, minimal English mixing. Adapt emotion to the content: warm for greetings, energetic and persuasive for offers, calm and reassuring when helping, clear and confident when explaining, heartfelt when thanking. Read aloud only the transcript after the colon and never read these instructions";
 let spkId=0;
-function chunks(t){const o=[];let c="";for(const p of clean(t).split(/\n+/)){if(c&&(c+" "+p).length>1300){o.push(c);c=p}else c=c?c+"\n"+p:p}if(c)o.push(c);
+function chunks(t){t=clean(t);const m=t.slice(0,260).match(/^[\s\S]{40,260}?[।.!?\n]/);const o=[];if(m){o.push(m[0].trim());t=t.slice(m[0].length)}let c="";
+  for(const p of t.split(/\n+/)){if(!p.trim())continue;if(c&&(c+" "+p).length>1300){o.push(c);c=p}else c=c?c+"\n"+p:p}if(c)o.push(c);
   return o.flatMap(x=>{const r=[];while(x.length>1600){let i=x.lastIndexOf("।",1500);if(i<0)i=x.lastIndexOf(". ",1500);if(i<0)i=1500;r.push(x.slice(0,i+1));x=x.slice(i+1)}r.push(x);return r})}
 async function gbuf(t){
   const cfg=l=>({contents:[{parts:[{text:(S.style||DEFSTYLE)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice||"Sulafat"}}}}});
@@ -219,18 +254,18 @@ async function gbuf(t){
   for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
   return buf;
 }
-function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;audioCtx.resume();s.start()})}
+function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;$("#stat").textContent="SATURDAY // बोलतेय…";audioCtx.resume();s.start()})}
 async function gspeak(t){
-  const id=++spkId,ps=chunks(t);let k=0;$("#orb").classList.add("talk");
+  const id=++spkId,ps=chunks(t);let k=0;$("#orb").classList.add("talk");$("#stat").textContent="SATURDAY // आवाज तयार होतोय…";
   try{let nx=gbuf(ps[0]);for(;k<ps.length;k++){const b=await nx;if(id!==spkId)return;if(k+1<ps.length)nx=gbuf(ps[k+1]);await play(b,id)}}
   catch(e){if(id===spkId)bspeak(ps.slice(k).join("\n"))}
-  if(id===spkId)$("#orb").classList.remove("talk");
+  if(id===spkId){$("#orb").classList.remove("talk");$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE"}
 }
 function speak(t,force){
   if(!voiceOn&&!force)return;spkId++;if(cur)try{cur.stop()}catch(e){}
   if("speechSynthesis" in window)speechSynthesis.cancel();
   bell();audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-  setTimeout(()=>gspeak(t),700);
+  gspeak(t);
 }
 async function gapi(u,o={}){
   if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
@@ -252,6 +287,7 @@ const TOOLS={
  async whatsapp_link({phone="",message=""}){links.push("https://wa.me/"+String(phone).replace(/\D/g,"")+"?text="+encodeURIComponent(message));return"WhatsApp बटण तयार. बॉस दाबून पाठवतील."},
  async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";
   const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
+ async generate_image({prompt}){const t=S.img||"https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}";imgs.push(t.replace("{p}",encodeURIComponent(prompt)).replace("{s}",Math.floor(Math.random()*1e6)));return"फोटो तयार, चॅटमध्ये दिसेल"},
  async get_stock({ticker}){const j=await gem(MODEL,{contents:[{parts:[{text:"Latest price and today's percent change for stock "+ticker+". One short line with source and time. If unsure, say so."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")}
 };
 const Sx={type:"STRING"},Nx={type:"INTEGER"},O=(p,r)=>({type:"OBJECT",properties:p,required:r||[]});
@@ -263,6 +299,7 @@ const FUNCS=[
 {name:"youtube_stats",description:"Boss's YouTube channel statistics"},
 {name:"whatsapp_link",description:"Create wa.me link with prefilled message",parameters:O({phone:Sx,message:Sx},["message"])},
 {name:"get_weather",description:"Today's weather for a city",parameters:O({city:Sx})},
+{name:"generate_image",description:"Generate an image from a detailed English prompt; it appears in chat",parameters:O({prompt:Sx},["prompt"])},
 {name:"get_stock",description:"Stock price and day change for a ticker",parameters:O({ticker:Sx},["ticker"])}];
 function gconnect(){
   if(!S.cid){$("#gst").textContent="आधी Client ID टाकून सेव्ह करा";return}
@@ -288,6 +325,9 @@ $("#wb").onclick=()=>{
   if(wakeOn)wakeLoop();else if(wrec){wrec.onend=null;try{wrec.stop()}catch(e){}wrec=null}
 };
 gstat();
+let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#ins").style.display="block"});
+$("#ins").onclick=()=>{if(dp){dp.prompt();dp=null;$("#ins").style.display="none"}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
-  </html>
+</html>
