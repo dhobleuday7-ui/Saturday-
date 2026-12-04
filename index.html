@@ -1,4 +1,4 @@
-६<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
 <title>SATURDAY</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
@@ -146,6 +146,7 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .mini{min-height:82px;justify-content:center}.mini b{font-size:13px}
 .pc{padding:12px 14px;margin:12px 0;border-radius:16px}.pc b{color:#FFB700}.pc p{font-size:14px;margin-top:4px;color:#cfe0f5;line-height:1.6}
+.att{background:#050608;border:1px solid #00c6ff88;color:#fff;border-radius:50%;width:44px;height:44px;font-size:19px;flex:none}.ap{position:relative;z-index:1;padding:6px 14px;font-size:13px;color:#FFB700;background:rgba(0,0,0,.9)}.ap:empty,body:not([data-v=chat]) .ap{display:none}.ap button{background:none;border:0;color:#00C6FF;font-size:15px;margin-left:6px}
 </style>
 </head>
 <body data-v="dash">
@@ -164,8 +165,10 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
 <div id="prof"></div>
 <div class="chips" id="chips"></div>
 <div id="log"></div>
+<div id="ap" class="ap"></div>
 <form id="f">
   <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
+  <button type="button" class="att" id="att" aria-label="फोटो/फाईल जोडा">📎</button><input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
   <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
   <button class="go" aria-label="पाठवा">➤</button>
 </form>
@@ -211,7 +214,7 @@ const SYS=()=>{
 नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. खोटी पुस्तकं, खोटे आकडे, खोटे दावे बनवू नको. बॉस चुकत असेल तर सरळ सांग.
 उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव; टेबल/कोड सोडून मोठे चिन्हं टाळ (अ‍ॅप/कोड मागितल्यास कोड दे).
 तुझी कामं: (१) रोज ८ मिनिटांचा खऱ्या, प्रसिद्ध पुस्तकाचा सारांश (सायकॉलॉजी, कम्युनिकेशन, मॅनिप्युलेशन, बिझनेस माइंडसेट, सेल्स, मार्केटिंग) + १ कृती; आजचा सुचवलेला विषय: ${TOPICS[doy%6]}. मॅनिप्युलेशन विषयात फक्त ओळखणं आणि स्वतःचा बचाव शिकव, दुसऱ्यांना फसवायला नाही. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक; बॉसचं काम १०%, उरलेलं ९०% तू ठरव; बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा मोजता येणारा टार्गेट (कॉल, ऑफर, कंटेंट, कमाई) दे आणि रात्री प्रामाणिक फीडबॅक दे. आकडे वास्तववादी ठेव, हमी देऊ नको, आणि ध्येय सध्या वास्तववादी नसेल तर ते सरळ सांग आणि पायऱ्या दाखव. (३) YouTube चॅनल, मोनेटायझेशन, कंटेंट, स्क्रिप्ट, एडिटिंग टिप्स; Instagram साठी शूटिंग क्रू सारखा आधीच प्लॅन: शॉट लिस्ट, कॅप्शन, हॅशटॅग; WhatsApp/Email/SMS मेसेज आला तर त्याचं उत्तर कॉपी-पेस्ट करता येईल असं लिहून दे. (४) अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते स्टेप बाय स्टेप सांग. (५) रोज सकाळी १ बॉस माइंडसेट शिकवण आणि प्रश्नांची खरी उत्तरं.
-बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फोटो मागितला तर generate_image टूल वापर, prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. फ्री टूल्स किंवा फ्री AI पर्याय मागितले तर free_resources टूल वापर आणि अधिकृत लिंक दे; "फ्री" म्हणजे मर्यादा असू शकतात हे सांग. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
+बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फाईल मागितली तर create_file टूल वापर. बॉसने फोटो/PDF/फाईल जोडली असेल तर ती पाहून उत्तर दे. फोटो मागितला तर generate_image टूल वापर (हवे तितके फोटो, प्रत्येकासाठी एकदा), prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. फ्री टूल्स किंवा फ्री AI पर्याय मागितले तर free_resources टूल वापर आणि अधिकृत लिंक दे; "फ्री" म्हणजे मर्यादा असू शकतात हे सांग. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
 };
@@ -253,14 +256,14 @@ function bspeak(t){
   speechSynthesis.speak(u);
 }
 async function send(text){
-  text=text.trim();if(!text||busy)return;
+  text=text.trim();if(!text&&att)text="हा/ही संलग्न फोटो/फाईल पाहून सांग त्यात काय आहे आणि मी काय करू.";if(!text||busy)return;
   if(!key){add("model","आधी ⚙️ सेटिंग्जमध्ये Gemini API Key टाका, बॉस.",true);$("#set").classList.add("open");return}
   const m=text.match(/^(लक्षात ठेव|लक्षात ठेवा|yaad rakhna)[\s:,]*(.+)/i);
   if(m){mem.push(m[2]);LS("mem",mem.slice(-40))}
-  add("user",text);hist.push({role:"user",parts:[{text}]});
+  add("user",text+(att?"\n📎 "+att.name:""));hist.push({role:"user",parts:[{text:text+(att?" [संलग्न: "+att.name+"]":"")}]});const A=att;att=null;$("#ap").innerHTML="";
   busy=true;const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
   try{
-    const contents=hist.slice(-20).slice();links=[];imgs=[];let out="";
+    const contents=hist.slice(-20).slice();links=[];imgs=[];files=[];if(A)contents[contents.length-1]={role:"user",parts:[{text},{inlineData:{mimeType:A.mime,data:A.data}}]};let out="";
     for(let i=0;i<6;i++){
       const j=await gem(MODEL,{system_instruction:{parts:[{text:SYS()}]},contents,tools:[{functionDeclarations:FUNCS}],generationConfig:{temperature:.8}});
       const c=j.candidates&&j.candidates[0]&&j.candidates[0].content;
@@ -275,11 +278,14 @@ async function send(text){
     w.remove();const dv=add("model",out);
     links.forEach(u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;padding:6px 12px;border-radius:10px;background:#25d366;color:#04230f;text-decoration:none;font-weight:700";a.textContent="💬 WhatsApp उघडा";dv.appendChild(a)});
     imgs.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="जनरेट केलेला फोटो";im.style.cssText="display:block;max-width:100%;margin-top:10px;border-radius:14px;border:1px solid #2f7bff66";
-      im.onerror=()=>{const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही. ⚙️ मधली फोटो URL तपासा.";im.replaceWith(e)};dv.appendChild(im);
+      im.onerror=()=>{if(!im.dataset.r){im.dataset.r=1;setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},4000);return}const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही. ⚙️ मधली फोटो URL तपासा.";im.replaceWith(e)};dv.appendChild(im);
       const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा / सेव्ह करा";dv.appendChild(dl)});
+    files.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;text-decoration:none";a.textContent="⬇️ "+f.filename;dv.appendChild(a)});
     hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));speak(out);
   }catch(e){
-    w.remove();hist.pop();
+    w.remove();
+    if(/quota|429|exhaust|rate/i.test(e.message)){try{const q=hist[hist.length-1].parts[0].text,r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(SYS().slice(0,300)+"\n\nबॉस: "+q+"\nSATURDAY (मराठीत):")),o=(await r.text()).trim();if(r.ok&&o){add("model","(फ्री बॅकअप AI)\n"+o);hist.push({role:"model",parts:[{text:o}]});LS("hist",hist.slice(-30));busy=false;return}}catch(x){}}
+    hist.pop();
     add("model","काहीतरी अडलं: "+e.message+"\nKey चुकीची असू शकते किंवा फ्री लिमिट संपली असू शकते. थोड्या वेळाने पुन्हा पाहा.",true);
   }
   busy=false;
@@ -311,7 +317,7 @@ if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
 
 /* ===== अपग्रेड: टूल्स, Gemini आवाज, वेक वर्ड, Google ===== */
-let S=LS("S")||{},links=[],imgs=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
+let S=LS("S")||{},links=[],imgs=[],files=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
 const F=["voice","tts","style","img","city","stocks","tasks","cid"];
 async function gem(model,body){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
@@ -365,6 +371,7 @@ const TOOLS={
  async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";
   const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
  async free_resources({task}){const j=await gem(MODEL,{contents:[{parts:[{text:"List 6 currently free (fully free or with a free tier) tools or free AI alternatives for this task: "+task+". For each give name, what it does, free limits, and the official website URL. Prefer official domains. Be accurate and say if unsure."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
+ async create_file({filename,content}){files.push({filename:String(filename||"saturday.txt").replace(/[^\w.\-]/g,"_"),content:String(content||"")});return"फाईल तयार, डाउनलोड बटण दाखवलं"},
  async generate_image({prompt}){const t=S.img||"https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}";imgs.push(t.replace("{p}",encodeURIComponent(prompt)).replace("{s}",Math.floor(Math.random()*1e6)));return"फोटो तयार, चॅटमध्ये दिसेल"},
  async get_stock({ticker}){const j=await gem(MODEL,{contents:[{parts:[{text:"Latest price and today's percent change for stock "+ticker+". One short line with source and time. If unsure, say so."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")}
 };
@@ -378,6 +385,7 @@ const FUNCS=[
 {name:"whatsapp_link",description:"Create wa.me link with prefilled message",parameters:O({phone:Sx,message:Sx},["message"])},
 {name:"get_weather",description:"Today's weather for a city",parameters:O({city:Sx})},
 {name:"free_resources",description:"Search the web for currently free tools or free AI alternatives for a task, with official links",parameters:O({task:Sx},["task"])},
+{name:"create_file",description:"Create a downloadable text-based file (txt, md, csv, html, json, js, py, ics) with full content",parameters:O({filename:Sx,content:Sx},["filename","content"])},
 {name:"generate_image",description:"Generate an image from a detailed English prompt; it appears in chat",parameters:O({prompt:Sx},["prompt"])},
 {name:"get_stock",description:"Stock price and day change for a ticker",parameters:O({ticker:Sx},["ticker"])}];
 function gconnect(){
@@ -436,7 +444,7 @@ const BIG=[["image","Image","→ फोटो बनवा",()=>fillc("फोट
 const MINI=[["book","Daily Guides",()=>sendc("आजचा ८ मिनिटांचा पुस्तक सारांश दे.")],
 ["chat","Feedback",()=>sendc("रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार.")],
 ["task","Tasks",()=>{$("#sb").click();setTimeout(()=>$("#s_tasks").focus(),150)}]];
-$("#dash").innerHTML='<div class="top"><img class="logo" src="logo.jpg" alt="SATURDAY"><div class="hello" id="hello"></div></div><div class="orbwrap"><div class="orb2" id="orb2"></div><div class="wave">'+"<i></i>".repeat(11)+'</div></div><div class="g2" id="big"></div><div class="g3" id="mini"></div>';
+$("#dash").innerHTML='<div class="top"><img class="logo" src="logo.png" alt="SATURDAY"><div class="hello" id="hello"></div></div><div class="orbwrap"><div class="orb2" id="orb2"></div><div class="wave">'+"<i></i>".repeat(11)+'</div></div><div class="g2" id="big"></div><div class="g3" id="mini"></div>';
 BIG.forEach(([i,t,d,f,bd])=>{const b=document.createElement("button");b.className="card";b.innerHTML='<span class="ib2">'+ico(i)+'</span><b>'+t+'</b><em>'+d+'</em>'+(bd?'<s class="bd" style="text-decoration:none">'+bd+'</s>':"");b.onclick=f;$("#big").appendChild(b)});
 MINI.forEach(([i,t,f])=>{const b=document.createElement("button");b.className="card mini";b.innerHTML=ico(i)+'<b>'+t+'</b>';b.onclick=f;$("#mini").appendChild(b)});
 function hello(){const h=new Date().getHours(),g=h<5?"शुभ रात्री":h<12?"सुप्रभात":h<17?"शुभ दुपार":h<21?"शुभ संध्याकाळ":"शुभ रात्री";$("#hello").innerHTML=g+", <b>"+esc((name?name+" ":"")+"बॉस")+"</b>"}
@@ -445,6 +453,16 @@ $("#tab").innerHTML=[["dash","home","होम"],["chat","chat","चॅट"],["p
 document.querySelectorAll("#tab button").forEach(b=>b.onclick=()=>b.dataset.v=="set"?$("#sb").click():go(b.dataset.v));
 new MutationObserver(()=>$("#orb2").classList.toggle("talk",$("#orb").classList.contains("talk"))).observe($("#orb"),{attributes:true,attributeFilter:["class"]});
 go("dash");
+/* ===== फोटो/डॉक्युमेंट जोडणे ===== */
+let att=null;
+$("#att").onclick=()=>$("#fi").click();
+$("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(f.size>12e6){add("model","फाईल १२MB पेक्षा मोठी आहे.",true);return}
+ const txt=/\.(txt|csv|md)$/i.test(f.name),img=/^image\//.test(f.type);
+ if(!(img||txt||f.type=="application/pdf")){add("model","फक्त फोटो, PDF, txt, csv, md चालतात. Word असेल तर त्यातला मजकूर कॉपी करून चॅटमध्ये टाका.",true);return}
+ const set=(mime,data)=>{att={mime,data,name:f.name};$("#ap").innerHTML="📎 "+esc(f.name)+' <button type="button" id="ax">✕</button>';$("#ax").onclick=()=>{att=null;$("#ap").innerHTML=""}};
+ if(img){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set("image/jpeg",c.toDataURL("image/jpeg",.85).split(",")[1]);URL.revokeObjectURL(u)};im.onerror=()=>add("model","फोटो उघडता आला नाही.",true);im.src=u}
+ else{const rd=new FileReader();rd.onload=()=>set(txt?"text/plain":f.type,String(rd.result).split(",")[1]);rd.readAsDataURL(f)}};
 </script>
 </body>
 </html>
